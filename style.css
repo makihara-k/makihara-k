@@ -1,0 +1,262 @@
+:root {
+    --neon-blue: #00f3ff;
+    --neon-purple: #bc13fe;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-color: #ffffff;
+    --font-family: 'Zen Kaku Gothic New', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #050510; /* Deep space dark */
+    color: var(--text-color);
+    font-family: var(--font-family);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Hide scrollbars for the star effect mostly */
+    position: relative;
+}
+
+/* Starry Background */
+.background-stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+    background-size: 550px 550px, 350px 350px, 250px 250px;
+    background-position: 0 0, 40px 60px, 130px 270px;
+    z-index: -1;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.neon-title {
+    font-size: 3rem;
+    text-align: center;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--neon-purple);
+    text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-blue);
+    position: relative;
+    letter-spacing: 2px;
+}
+.neon-title::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+    margin-top: 10px;
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.calculator-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    flex-wrap: wrap; 
+}
+
+/* Glass Cards */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.1), inset 0 0 20px rgba(188, 19, 254, 0.05);
+    transition: box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.2), inset 0 0 30px rgba(188, 19, 254, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.left-card, .right-card {
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.input-group label {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+.input-group input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--neon-blue);
+    border-radius: 5px;
+    color: white;
+    padding: 10px;
+    font-size: 1.2rem;
+    text-align: center;
+    outline: none;
+    box-shadow: 0 0 5px var(--neon-blue);
+    transition: box-shadow 0.2s;
+}
+
+.input-group input:focus {
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    width: 100%;
+}
+
+.center-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.equals-sign {
+    font-size: 3rem;
+    color: white;
+    text-shadow: 0 0 10px white;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 5px 20px;
+    box-shadow: 0 0 15px var(--neon-purple);
+}
+
+.neon-button {
+    background: transparent;
+    color: var(--neon-blue);
+    border: 2px solid var(--neon-blue);
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px var(--neon-blue);
+    transition: all 0.3s ease;
+    font-family: var(--font-family);
+    font-weight: bold;
+}
+
+.neon-button:hover {
+    background: var(--neon-blue);
+    color: #000;
+    box-shadow: 0 0 25px var(--neon-blue);
+}
+
+/* Influence Section */
+.influence-section {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.influence-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    flex-wrap: wrap; /* allow wrap on small screens */
+    justify-content: center;
+    position: relative;
+    padding-bottom: 20px; /* Space for label */
+}
+
+.bracket {
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.glass-select {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--neon-purple);
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 1rem;
+    outline: none;
+    font-family: var(--font-family);
+    box-shadow: 0 0 5px var(--neon-purple);
+}
+.glass-select option {
+    background: #050510;
+}
+
+.highlight-select {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 5px var(--neon-blue);
+}
+
+.times {
+    font-size: 1.5rem;
+    margin: 0 5px;
+}
+
+.influence-result {
+    margin-left: 10px;
+    font-size: 1.5rem;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue);
+    font-weight: bold;
+    min-width: 50px;
+    text-align: center;
+}
+
+.label-sub {
+    position: absolute;
+    bottom: 0;
+    right: 10px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Responsive Tweaks */
+@media (max-width: 600px) {
+    .calculator-grid {
+        flex-direction: column;
+    }
+    .neon-title {
+        font-size: 2rem;
+    }
+    .left-card, .right-card {
+        width: 100%;
+    }
+    .influence-content {
+        gap: 5px;
+    }
+}

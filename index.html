@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>見込み点計算機</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-stars"></div>
+    <div class="container">
+        <header>
+            <h1 class="neon-title">見込み点計算機</h1>
+        </header>
+
+        <main class="calculator-grid">
+            <!-- Left Card -->
+            <div class="glass-card left-card">
+                <div class="input-group">
+                    <label for="mid-raw">中間素点</label>
+                    <input type="number" id="mid-raw" placeholder="0">
+                </div>
+                <div class="divider"></div>
+                <div class="input-group">
+                    <label for="mid-avg">中間平均</label>
+                    <input type="number" id="mid-avg" placeholder="0">
+                </div>
+            </div>
+
+            <!-- Equals & Calc -->
+            <div class="center-controls">
+                <div class="equals-sign">=</div>
+                <button id="calc-btn" class="neon-button">計算</button>
+            </div>
+
+            <!-- Right Card -->
+            <div class="glass-card right-card">
+                <div class="input-group">
+                    <label for="fin-raw">期末素点</label>
+                    <input type="number" id="fin-raw" placeholder="0">
+                </div>
+                <div class="divider"></div>
+                <div class="input-group">
+                    <label for="fin-avg">期末平均</label>
+                    <input type="number" id="fin-avg" placeholder="0">
+                </div>
+            </div>
+        </main>
+
+        <!-- Influence Section -->
+        <section class="influence-section glass-card">
+            <div class="influence-content">
+                <span class="bracket">(</span>
+                <select id="influence-target" class="glass-select">
+                    <option value="mid">中間素点</option>
+                    <option value="fin">期末素点</option>
+                </select>
+                <span class="separator">, ... )</span>
+                <span class="times">x</span>
+                <select id="influence-type" class="glass-select highlight-select">
+                    <option value="none">インフル (選択)</option>
+                    <option value="absence">欠席 (x0.8)</option>
+                    <option value="suspension">出席停止 (x0.9)</option>
+                </select>
+                <div class="influence-result">
+                    <span id="influence-output">---</span>
+                </div>
+                 <div class="label-sub">(Influence)</div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
