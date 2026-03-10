@@ -1,0 +1,67 @@
+{
+    "school_name": "○○高等学校",
+    "year": "令和7年度",
+    "thesis_title": "卒業論文",
+
+    "_comment_sections": "必須セクションを順番に定義。requiredをfalseにするとオプション扱い",
+    "sections": [
+        { "title": "表紙", "required": true, "heading_level": 0, "description": "タイトル・氏名・学籍番号・提出日を含む" },
+        { "title": "目次", "required": true, "heading_level": 0, "description": "自動生成される" },
+        { "title": "はじめに", "required": true, "heading_level": 1, "min_chars": 200, "description": "研究の動機・目的を記述" },
+        { "title": "第1章", "required": true, "heading_level": 1, "min_chars": 500, "description": "本文の章（タイトルは自由）" },
+        { "title": "第2章", "required": false, "heading_level": 1, "min_chars": 500, "description": "本文の章（タイトルは自由）" },
+        { "title": "第3章", "required": false, "heading_level": 1, "min_chars": 500, "description": "本文の章（タイトルは自由）" },
+        { "title": "おわりに", "required": true, "heading_level": 1, "min_chars": 200, "description": "まとめ・今後の課題" },
+        { "title": "参考文献", "required": true, "heading_level": 1, "description": "参考にした文献のリスト" },
+        { "title": "謝辞", "required": false, "heading_level": 1, "description": "お世話になった方への謝辞" }
+    ],
+
+    "_comment_format": "書式のルール",
+    "format_rules": {
+        "title_font_size": 24,
+        "heading1_font_size": 18,
+        "heading2_font_size": 14,
+        "body_font_size": 10.5,
+        "font_family": "ＭＳ 明朝",
+        "heading_font_family": "ＭＳ ゴシック",
+        "line_spacing": 2.0,
+        "page_margin_top_mm": 30,
+        "page_margin_bottom_mm": 25,
+        "page_margin_left_mm": 30,
+        "page_margin_right_mm": 25,
+        "page_number": true,
+        "page_number_position": "bottom_center",
+        "indent_first_line": true,
+        "indent_size_chars": 1
+    },
+
+    "_comment_cover": "表紙に含める情報のフィールド名",
+    "cover_page_fields": [
+        "論文タイトル",
+        "サブタイトル",
+        "学科・コース",
+        "学籍番号",
+        "氏名",
+        "指導教員名",
+        "提出日"
+    ],
+
+    "_comment_validation": "追加のバリデーションルール",
+    "validation_rules": {
+        "min_total_chars": 4000,
+        "max_total_chars": 40000,
+        "min_sections": 5,
+        "require_references": true,
+        "min_references": 3
+    },
+
+    "_comment_students": "生徒リストCSVのパス（学籍番号, 氏名, GoogleドキュメントURL）",
+    "students_csv": "students.csv",
+
+    "_comment_output": "出力設定",
+    "output": {
+        "pdf_output_dir": "output_pdfs",
+        "report_output_dir": "reports",
+        "filename_format": "{student_id}_{name}_卒業論文.pdf"
+    }
+}
